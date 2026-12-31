@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a2e">
+<title>GTA 6 Replication</title>
+<meta name="description" content="Explore Heron Cut on foot, behind the wheel, by boat or in a floatplane. Play this independent coastal adventure in your browser.">
+<meta property="og:title" content="GTA 6 Replication">
+<meta property="og:description" content="Step out of a waterfront home and explore a fictional South Florida city on foot, by car, by boat or by air.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://elsonlovecoding.github.io/GTA6-Replication/preview.jpg">
+<meta property="og:image:alt" content="The dock and canal outside 184 Heron Court">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23143136'/%3E%3Cpath d='M3 11 Q12 10 17 17 Q21 7 30 7 Q21 11 17 22 Q12 15 3 11' fill='%23f2dfad'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-DVAcRBLf.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-DSH4QlAr.js">
+  <link rel="modulepreload" crossorigin href="./assets/vehicles-XxFjdLos.js">
+  <link rel="modulepreload" crossorigin href="./assets/physics-CKC5f6tm.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BtmKWkms.css">
+</head>
+<body>
+<canvas id="game" tabindex="0" aria-label="GTA 6 Replication. Click or press W to explore. H shows controls."></canvas>
+<div id="overlay">
+  <div id="hint"><span id="tutorial">Click or press W</span><i></i><span><kbd>WASD</kbd> Move</span><span><kbd>Shift</kbd> Run</span><span><kbd>E</kbd> Use</span><span><kbd>H</kbd> Settings</span></div>
+  <div id="actions"></div>
+  <div id="guide" hidden>
+    <b id="bearing">↑</b>
+    <svg id="turn-sign" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.45"><path/></svg>
+    <strong id="turn-road"></strong><span id="turn-in"></span>
+    <span id="destination"></span><em id="remaining"></em>
+  </div>
+  <div id="speed" hidden><strong>0</strong><span>MPH</span></div>
+  <div id="flight" hidden><div><span id="flight-status">Moored</span><span id="heading">000°</span></div><strong id="knots">0</strong><small>KT</small><strong id="altitude">0</strong><small>FT</small></div>
+  <div id="corner">
+    <div id="minimap">
+      <button type="button" id="map-open" aria-label="Open full map" title="Full map (N)"><canvas id="local-map" width="400" height="232" aria-hidden="true"></canvas><span id="area-name">Heron Court</span></button>
+      <button type="button" id="map-dismiss" aria-label="Hide minimap" title="Hide minimap (V)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div id="buttons">
+      <button type="button" id="map-restore" aria-label="Show minimap" title="Show minimap (V)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 5 6-2 7 2.4 6-2v15.5l-6 2-7-2.4-6 2ZM8.5 3v15.5m7-13.1v15.5"/></svg></button>
+      <button type="button" id="settings-open" aria-label="Settings and controls" title="Settings and controls (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="m9.5 4 .6-2h3.8l.6 2 2 .9 2-.94 2.63 2.69-.93 2.05.8 1.85 2 .6v3.72l-2 .61-.8 1.9.93 1.94-2.63 2.68-2-.94-2 .89-.6 2h-3.8l-.6-2-2-.89-2 .94-2.63-2.68.93-1.94-.8-1.9-2-.61v-3.72l2-.6.8-1.85-.93-2.05 2.63-2.69 2 .94Z" transform="translate(1.2 .3) scale(.9)"/></svg></button>
+    </div>
+  </div>
+</div>
+<div id="settings-backdrop" hidden>
+  <aside id="help" role="dialog" aria-modal="true" aria-label="Settings and controls" hidden>
+    <header><h2>GTA 6 Replication</h2><div id="tabs"><button type="button" aria-pressed="true" id="settings-tab" aria-controls="settings-page">Settings</button><button type="button" aria-pressed="false" id="controls-tab" aria-controls="controls-page">All controls</button></div><button type="button" id="settings-close" aria-label="Close settings" title="Back to game (H or Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <div id="sheet" role="region" tabindex="0" aria-label="Game options and controls">
+      <div id="settings-page">
+        <section id="preferences"><h3>Play</h3>
+          <button type="button" data-control="KeyX" id="pref-running"><span>Always run</span><span id="running">Off</span><kbd>X</kbd></button>
+          <button type="button" data-control="KeyV" id="pref-radar"><span>Minimap</span><span id="radar">On</span><kbd>V</kbd></button>
+          <button type="button" data-control="KeyQ" id="pref-quality"><span>Graphics</span><span id="quality">High</span><kbd>Q</kbd></button>
+          <button type="button" data-control="KeyM" id="pref-sound"><span>Sound</span><span id="sound">On</span><kbd>M</kbd></button>
+          <label for="sensitivity"><span>Look speed</span><input type="range" id="sensitivity" min="40" max="180" step="5" value="100"><output for="sensitivity">100%</output></label>
+        </section>
+        <section><h3>Essentials</h3><dl><dt>Move</dt><dd><kbd>WASD</kbd></dd>
+<dt>Run</dt><dd><kbd>Shift</kbd></dd>
+<dt>Jump</dt><dd><kbd>Space</kbd></dd>
+<dt>Interact or sit</dt><dd><kbd>E</kbd></dd>
+<dt>Enter or leave</dt><dd><kbd>F</kbd></dd>
+<dt>Change view</dt><dd><kbd>C</kbd></dd>
+<dt>Full map</dt><dd><kbd>N</kbd></dd></dl></section>
+        <section id="run-to"><h3 id="run-heading">Run to a vehicle</h3><div>
+          <button type="button" id="to-car" title="Run to the nearest car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l2.1-6h13.8l2.1 6v7H3Zm0 0h18M5 18v2m14-2v2M2 9h2m16 0h2M6 14h2m8 0h2"/></svg>Nearest car</button>
+          <button type="button" id="to-boat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19c4 2 6.2-.5 10-7l-10-3-10 3C5.8 18.5 8 21 12 19Zm0 0V9M6 10V5h12v5m-6-5V2"/></svg>Boat</button>
+          <button type="button" id="to-plane"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10.8 8 .3-4.7a1 1 0 0 1 1.9 0l.3 4.7 8.6 4.2v1.9l-8.6-2-.4 5.9 2.7 2.2v1.2l-3.6-.8-3.6.8v-1.2l2.7-2.2-.4-5.9-8.6 2v-1.9Z"/></svg>Floatplane</button>
+          <button type="button" id="to-map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 5 6-2 7 2.4 6-2v15.5l-6 2-7-2.4-6 2ZM8.5 3v15.5m7-13.1v15.5"/></svg>Map</button>
+        </div></section>
+      </div>
+      <div id="controls-page" hidden>
+        <div>
+          <section><h3>On foot</h3><dl><dt>Move</dt><dd><kbd>WASD</kbd></dd>
+<dt>Run · Always run</dt><dd><kbd>Shift</kbd> <kbd>X</kbd></dd>
+<dt>Jump or stand up</dt><dd><kbd>Space</kbd></dd>
+<dt>Doors, lights, lifts, seats &amp; drinks</dt><dd><kbd>E</kbd></dd>
+<dt>Board or leave a vehicle</dt><dd><kbd>F</kbd></dd>
+<dt>Toggle auto-walk</dt><dd><kbd>T</kbd></dd>
+<dt>Walk to a point</dt><dd><kbd>Double-click</kbd></dd>
+<dt>Move forward</dt><dd><kbd>Hold right click</kbd></dd>
+<dt>Run to the floatplane</dt><dd><kbd>P</kbd></dd></dl></section>
+          <section><h3>Camera</h3><dl><dt>Look</dt><dd><kbd>Mouse or drag</kbd></dd>
+<dt>Turn · Tilt</dt><dd><kbd>← →</kbd> <kbd>PgUp PgDn</kbd></dd>
+<dt>Cycle views</dt><dd><kbd>C</kbd> <kbd>F5</kbd></dd>
+<dt>Look back in chase view</dt><dd><kbd>Hold B</kbd></dd></dl></section>
+        </div>
+        <div>
+          <section><h3>Car, boat &amp; floatplane</h3><dl><dt>Steer · Throttle or brake</dt><dd><kbd>A D</kbd> <kbd>W S</kbd></dd>
+<dt>Alternate controls</dt><dd><kbd>Arrows</kbd></dd>
+<dt>Car &amp; boat · brake then reverse</dt><dd><kbd>Hold S</kbd></dd>
+<dt>Car handbrake · boat brake</dt><dd><kbd>Space</kbd></dd>
+<dt>Take off · Land on water</dt><dd><kbd>W</kbd> <kbd>S</kbd></dd>
+<dt>Climb · Descend</dt><dd><kbd>Space</kbd> <kbd>Shift</kbd></dd>
+<dt>Recover or return to shore</dt><dd><kbd>R</kbd></dd></dl></section>
+          <section><h3>Navigation &amp; display</h3><dl><dt>Map · Minimap</dt><dd><kbd>N</kbd> <kbd>V</kbd></dd>
+<dt>Teleport here</dt><dd>Choose on map</dd>
+<dt>Follow route · Stop</dt><dd><kbd>G</kbd></dd>
+<dt>Pan map · Zoom · Fit</dt><dd><kbd>Arrows</kbd> <kbd>+ −</kbd> <kbd>0</kbd></dd>
+<dt>Clear destination</dt><dd><kbd>⌫</kbd> <kbd>Del</kbd></dd>
+<dt>Graphics · Sound · HUD</dt><dd><kbd>Q</kbd> <kbd>M</kbd> <kbd>U</kbd></dd>
+<dt>Settings · Pause</dt><dd><kbd>H</kbd> <kbd>Esc</kbd></dd>
+<dt>Resume</dt><dd><kbd>Enter</kbd></dd></dl></section>
+        </div>
+        <p><strong>Touch</strong> Slide on the left to move, farther to run. Swipe on the right to look.</p>
+        <p><strong>Controller</strong> Left stick to move, right to look. A jumps, B interacts, X boards, Y changes view. LB runs, RB looks back, triggers drive. Start pauses. Use the D-pad for auto-walk (↑), recovery (↓), sound (←) and graphics (→). View opens the map. Use the D-pad to browse, A to select, then A to walk or Y to teleport. B goes back.</p>
+      </div>
+    </div>
+    <footer><span>Paused</span><button type="button" id="settings-resume">Back to game <kbd>Esc</kbd></button></footer>
+  </aside>
+</div>
+<div id="pause" hidden>
+  <span>Paused</span>
+  <small>Click or press Enter to resume</small>
+  <button id="pause-settings" type="button">Settings and controls <kbd>H</kbd></button>
+  <output id="pause-status" aria-live="polite"></output>
+</div>
+<section id="atlas" role="dialog" aria-label="GTA 6 Replication map and directions" hidden>
+  <aside id="directory">
+    <header><span>GTA 6 Replication</span><small>COASTAL ROAD MAP</small></header>
+    <div id="map-position"><i></i><span></span><button type="button" title="Center on me" aria-label="Center map on me">◎</button></div>
+    <div id="place-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg>
+      <input id="search-place" type="search" role="combobox" aria-label="Search places, shops and addresses" aria-autocomplete="list" aria-controls="matches" aria-expanded="false" placeholder="Search the map" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80">
+      <button type="button" id="clear-search" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M6 18 18 6"/></svg></button>
+    </div>
+    <span id="search-status" role="status" aria-live="polite"></span>
+    <div id="places"></div>
+    <div id="matches" role="listbox" aria-label="Search results" hidden></div>
+    <div id="routenote" hidden>
+      <small>Destination</small><strong id="chosen-place"></strong><p role="status"></p>
+      <div class="map-actions" role="group" aria-labelledby="chosen-place">
+        <button type="button" id="follow-route" hidden>Walk here <kbd>G</kbd></button>
+        <button type="button" id="teleport">Teleport here</button>
+      </div>
+      <button type="button" id="clear-route" aria-label="Clear route" title="Clear route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+    </div>
+  </aside>
+  <div id="chart">
+    <div id="map-corner"><button type="button" id="close-map">Back to game <kbd>N</kbd></button></div>
+    <div id="map-tools"><button type="button" aria-label="Zoom in" title="Zoom in">+</button><button type="button" aria-label="Zoom out" title="Zoom out">−</button><button type="button" aria-label="Show the whole coast" title="Show the whole coast">⛶</button></div>
+    <p id="map-tip">Pick a place to walk or teleport · Drag to pan · Scroll to zoom</p>
+  </div>
+</section>
+<div id="loading">
+  <div id="loader">
+    <svg viewBox="0 0 104 30" fill="currentColor" aria-hidden="true"><path d="M1 7Q30 3 50 21Q64 1 103 1Q67 8 50 29Q28 11 1 7"/></svg>
+    <h1>GTA 6 Replication</h1>
+    <div id="track"><div id="fill"></div></div>
+    <p id="status">Entering Heron Court</p>
+    <button hidden id="retry">Try again</button>
+  </div>
+</div>
+</body>
+</html>
