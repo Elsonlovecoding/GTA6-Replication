@@ -173,6 +173,10 @@ OpenAI Sound generated the source effects for the 13 mono, 24 kHz WAV files in `
 
 Web Audio synthesizes the floatplane engine, propeller, wind and spray in `src/prop-sound.ts`. It also produces the clink of ice and glass in `src/audio.ts`. The sip uses a quiet excerpt of the shallow-water effect. Footsteps change with the surface. Splashes follow tyre and shoe contacts and the water depth. Nearby vehicles use stereo positioning, relative pitch, distance attenuation and filtering through walls. The game has no music, external streams or voice recordings.
 
+## Gameplay trailer
+
+The [30-second trailer](https://elsonlovecoding.github.io/GTA6-Replication/trailer/) combines gameplay recordings with cinematic camera moves captured in Heron Cut. The soundtrack mixes the game’s ambience and vehicle sounds with an original instrumental generated with OpenAI Sound.
+
 ## Architectural and landscape references
 
 The canal neighbourhood and its gardens were informed by [Las Olas Isles and Seven Isles](https://dangelorealty.com/neighborhoods/las-olas-islesseven-isles). The bridge borrows common concrete detailing from [Florida’s historic bridge survey](https://www.ncdot.gov/initiatives-policies/Transportation/bridges/historic-bridges/Documents/Florida.pdf#page=114). The street and shore references include [Ocean Drive](https://www.shulman-design.com/ocean-drive-master-plan-1) and [Miami Beach’s lifeguard towers](https://www.miamiandbeaches.com/things-to-do/art-and-culture/william-lanes-iconic-lifeguard-towers). These sources informed proportions, colours and detailing. No original plans, branded content or reference images are included in the game.

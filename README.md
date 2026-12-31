@@ -1,8 +1,13 @@
 # GTA 6 Replication
 
-**[Play in your browser](https://elsonlovecoding.github.io/GTA6-Replication/)** · [Play in Eco mode](https://elsonlovecoding.github.io/GTA6-Replication/?eco) · [Credits and licences](CREDITS.md)
+**[Play in your browser](https://elsonlovecoding.github.io/GTA6-Replication/)** · **[Watch the 30-second trailer](https://elsonlovecoding.github.io/GTA6-Replication/trailer/)** · [Eco mode](https://elsonlovecoding.github.io/GTA6-Replication/?eco) · [Credits](CREDITS.md)
 
-[![The canal beside your home in Heron Cut](preview.jpg)](https://elsonlovecoding.github.io/GTA6-Replication/)
+<a href="https://elsonlovecoding.github.io/GTA6-Replication/trailer/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./trailer/still.jpg">
+    <img src="./trailer/preview.webp" alt="Watch the 30-second gameplay trailer. Drive across the canal, take the boat out and fly above Heron Cut." width="960">
+  </picture>
+</a>
 
 Step outside 184 Heron Court, take the sedan across the canal, or board a floatplane for a view of the coast. Heron Cut is a fictional South Florida city with 46 marked destinations and 90 km of roads.
 
